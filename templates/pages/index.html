@@ -39,7 +39,7 @@
           <p class="p-summary__label">Education</p>
           {% for edu in education %}
           <p class="p-summary__item">{{ icon("solid/graduation-cap") }}
-            <span><b>{{ edu.short }}</b>, {{ edu.institution }}<small>{{ edu.department }}, {{ edu.end | date("%Y") }}</small></span>
+            <span><b>{{ edu.short }}</b>, {{ edu.institution }}<small>{{ edu.department }}{% if edu.get("lab") %} ({{ edu.lab.name }}){% endif %}, {{ edu.end | date("%Y") }}</small></span>
           </p>
           {% endfor %}
         </div>

@@ -45,8 +45,9 @@
           <p class="c-timeline__title">{{ edu.degree }}</p>
           <p class="c-timeline__org">{{ edu.institution }}<span> &middot; {{ edu.department }}</span></p>
           <p class="c-timeline__meta">
+            {%- if edu.get("lab") %}<span>Lab: <a href="{{ edu.lab.url }}" target="_blank" rel="noopener">{{ edu.lab.name }}</a></span>{% endif -%}
             {%- if edu.get("gpa") %}<span>GPA {{ edu.gpa }}</span>{% endif -%}
-            {%- if edu.get("supervisor") %}<span>Supervisor: <a href="{{ edu.supervisor.url }}" target="_blank" rel="noopener">{{ edu.supervisor.name }}</a></span>{% endif -%}
+            {%- if edu.get("supervisor") %}<span>Supervisor: {{ edu.supervisor.name }}</span>{% endif -%}
           </p>
           {% if edu.get("bullets") %}
           <ul class="c-timeline__list">
