@@ -9,7 +9,7 @@
 {% if experience %}
 <section class="l-section l-section--tight" id="career">
   <div class="l-inner">
-    <h2 class="c-heading-secondary js-fade-up"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Career<span>職歴・研究プロジェクト・課外活動</span></h2>
+    <h2 class="c-heading-secondary js-fade-up">{{ icon("solid/briefcase") }} Career<span>職歴・研究プロジェクト・課外活動</span></h2>
     <ol class="c-timeline">
       {% for job in experience %}
       <li class="c-timeline__item js-fade-up">
@@ -36,7 +36,7 @@
 {% if education %}
 <section class="l-section l-section--tight l-section--gray" id="education">
   <div class="l-inner">
-    <h2 class="c-heading-secondary js-fade-up"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Education<span>学歴</span></h2>
+    <h2 class="c-heading-secondary js-fade-up">{{ icon("solid/graduation-cap") }} Education<span>学歴</span></h2>
     <ol class="c-timeline">
       {% for edu in education %}
       <li class="c-timeline__item js-fade-up">
@@ -64,11 +64,11 @@
 {% if skills %}
 <section class="l-section l-section--tight" id="skills">
   <div class="l-inner">
-    <h2 class="c-heading-secondary js-fade-up"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Skills<span>スキル</span></h2>
+    <h2 class="c-heading-secondary js-fade-up">{{ icon("solid/screwdriver-wrench") }} Skills<span>スキル</span></h2>
     <div class="p-skills">
       {% for group in skills %}
       <div class="p-skills__group js-fade-up">
-        <p class="p-skills__name"><i class="{{ group.icon }}" aria-hidden="true"></i> {{ group.name }}</p>
+        <p class="p-skills__name">{{ icon(group.icon) }} {{ group.name }}</p>
         <ul class="p-skills__list">
           {% for s in group["items"] %}
           <li class="p-skills__item">
@@ -90,11 +90,11 @@
   <div class="l-inner p-cv-split">
     {% if awards %}
     <div class="p-cv-split__col">
-      <h2 class="c-heading-secondary js-fade-up"><i class="fa-solid fa-trophy" aria-hidden="true"></i> Awards<span>受賞</span></h2>
+      <h2 class="c-heading-secondary js-fade-up">{{ icon("solid/trophy") }} Awards<span>受賞</span></h2>
       <ul class="p-awards">
         {% for a in awards %}
         <li class="p-awards__item js-fade-up">
-          <i class="{{ a.get('icon') or 'fa-solid fa-award' }} p-awards__icon" aria-hidden="true"></i>
+          {{ icon(a.get('icon') or 'solid/award', 'p-awards__icon') }}
           <div>
             <p class="p-awards__title">{% if a.get("url") %}<a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.title }}</a>{% else %}{{ a.title }}{% endif %}</p>
             <p class="p-awards__meta">{{ a.awarder }}{% if a.get("year") %} &middot; {{ a.year }}{% endif %}</p>
@@ -106,7 +106,7 @@
     {% endif %}
     {% if languages %}
     <div class="p-cv-split__col" id="languages">
-      <h2 class="c-heading-secondary js-fade-up"><i class="fa-solid fa-language" aria-hidden="true"></i> Languages<span>言語</span></h2>
+      <h2 class="c-heading-secondary js-fade-up">{{ icon("solid/language") }} Languages<span>言語</span></h2>
       <ul class="p-langs">
         {% for l in languages %}
         <li class="p-langs__item js-fade-up">

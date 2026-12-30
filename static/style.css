@@ -66,6 +66,15 @@ img {
   vertical-align: bottom;
 }
 
+/* Inline SVG icons (Font Awesome Free, CC BY 4.0) — width is set inline from the viewBox */
+.c-icon {
+  display: inline-block;
+  height: 1em;
+  vertical-align: -0.125em;
+  fill: currentColor;
+  overflow: visible;
+}
+
 ::selection {
   color: var(--white);
   background-color: var(--primary);
@@ -497,9 +506,9 @@ img {
   display: flex;
   align-items: center;
   background:
-    radial-gradient(circle at 85% 15%, rgba(233, 159, 29, 0.16) 0%, transparent 42%),
-    radial-gradient(circle at 10% 90%, rgba(113, 121, 149, 0.28) 0%, transparent 45%),
-    linear-gradient(150deg, var(--primary) 0%, #0b2d5c 60%, #12386b 100%);
+    radial-gradient(circle at 85% 15%, rgba(233, 159, 29, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 10% 90%, rgba(113, 121, 149, 0.14) 0%, transparent 45%),
+    linear-gradient(160deg, #00132c 0%, var(--primary) 55%, #062a57 100%);
   overflow: hidden;
 }
 
@@ -630,10 +639,9 @@ img {
   margin-top: 10px;
 }
 
-.p-summary__item i {
-  width: 18px;
+.p-summary__item .c-icon {
   flex-shrink: 0;
-  text-align: center;
+  min-width: 1.15em;
   color: rgba(255, 255, 255, 0.55);
 }
 
@@ -1108,8 +1116,8 @@ img {
   color: var(--white);
   padding: calc(var(--header-h) + 56px) 0 56px;
   background:
-    radial-gradient(circle at 85% 10%, rgba(233, 159, 29, 0.16) 0%, transparent 40%),
-    linear-gradient(150deg, var(--primary) 0%, #0b2d5c 100%);
+    radial-gradient(circle at 85% 10%, rgba(233, 159, 29, 0.12) 0%, transparent 40%),
+    linear-gradient(160deg, #00132c 0%, var(--primary) 60%, #062a57 100%);
 }
 
 @media screen and (max-width: 768px) {
@@ -1171,7 +1179,7 @@ img {
   margin-bottom: 36px;
 }
 
-.c-heading-secondary i {
+.c-heading-secondary .c-icon {
   color: var(--accent);
   font-size: 1.2rem;
 }
@@ -1325,7 +1333,7 @@ img {
   margin-bottom: 14px;
 }
 
-.p-skills__name i { color: var(--accent); margin-right: 6px; }
+.p-skills__name .c-icon { color: var(--accent); margin-right: 6px; }
 
 .p-skills__list { list-style: none; }
 

@@ -2,7 +2,7 @@
   {% for link in profile.links if link.get("url") %}
   <li class="c-social__item">
     <a class="c-social__link" href="{{ link.url }}" target="_blank" rel="noopener" aria-label="{{ link.label }}" title="{{ link.label }}">
-      <i class="{{ link.icon }}" aria-hidden="true"></i>
+      {{ icon(link.icon) }}
     </a>
   </li>
   {% endfor %}

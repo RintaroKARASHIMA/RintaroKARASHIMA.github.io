@@ -13,16 +13,19 @@ import datetime as dt
 import fnmatch
 import functools
 import http.server
+import re
 import shutil
 from itertools import groupby
 from pathlib import Path
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from markupsafe import Markup
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
 TEMPLATE_DIR = ROOT / "templates"
+ICON_DIR = ROOT / "icons"
 STATIC_DIR = ROOT / "static"
 OUT_DIR = ROOT / "_site"
 
@@ -130,6 +133,26 @@ def format_date(value, fmt: str = "%b %Y") -> str:
     return value.strftime(fmt) if isinstance(value, (dt.date, dt.datetime)) else ""
 
 
+@functools.lru_cache(maxsize=None)
+def _load_icon(name: str) -> tuple[str, str]:
+    """Return (viewBox, inner markup) of icons/<name>.svg, e.g. name="brands/github"."""
+    svg = (ICON_DIR / f"{name}.svg").read_text(encoding="utf-8")
+    view_box = re.search(r'viewBox="([^"]+)"', svg).group(1)
+    inner = re.sub(r"<!--.*?-->", "", svg.split(">", 1)[1].rsplit("</svg>", 1)[0])
+    return view_box, inner
+
+
+def icon(name: str, css_class: str = "") -> Markup:
+    """Inline SVG icon (Font Awesome Free, CC BY 4.0) sized to 1em height, colored by currentColor."""
+    view_box, inner = _load_icon(name)
+    _, _, w, h = (float(v) for v in view_box.split())
+    classes = " ".join(filter(None, ["c-icon", css_class]))
+    return Markup(
+        f'<svg class="{classes}" viewBox="{view_box}" style="width:{w / h:.3f}em" '
+        f'aria-hidden="true" focusable="false">{inner}</svg>'
+    )
+
+
 def build() -> None:
     env = Environment(
         loader=FileSystemLoader(TEMPLATE_DIR),
@@ -139,6 +162,7 @@ def build() -> None:
         lstrip_blocks=True,
     )
     env.filters["date"] = format_date
+    env.globals["icon"] = icon
 
     context = build_context(load_data())
 

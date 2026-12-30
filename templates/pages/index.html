@@ -29,7 +29,7 @@
         {% if current_job %}
         <div class="p-summary__block">
           <p class="p-summary__label">Now</p>
-          <p class="p-summary__item"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+          <p class="p-summary__item">{{ icon("solid/briefcase") }}
             <span><b>{{ current_job.role }}</b>, {{ current_job.org }}<small>{{ current_job.start | date }} &ndash; {{ current_job.end | date if current_job.end else "Present" }}</small></span>
           </p>
         </div>
@@ -38,7 +38,7 @@
         <div class="p-summary__block">
           <p class="p-summary__label">Education</p>
           {% for edu in education %}
-          <p class="p-summary__item"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+          <p class="p-summary__item">{{ icon("solid/graduation-cap") }}
             <span><b>{{ edu.short }}</b>, {{ edu.institution }}<small>{{ edu.department }}, {{ edu.end | date("%Y") }}</small></span>
           </p>
           {% endfor %}
@@ -85,7 +85,7 @@
       <div class="c-card-wrapper c-card-wrapper--col3">
         {% for item in profile.interests %}
         <div class="c-card js-fade-up">
-          <div class="c-card__icon-wrapper"><i class="{{ item.icon }} c-card__icon" aria-hidden="true"></i></div>
+          <div class="c-card__icon-wrapper">{{ icon(item.icon, "c-card__icon") }}</div>
           <div class="c-card__body">
             <div class="c-card__title">{{ item.title }}<br>{{ item.title_ja }}</div>
             <div class="c-card__text"><p>{{ item.text }}</p></div>
@@ -116,13 +116,13 @@
     <div class="l-inner">
       <div class="p-explore__grid">
         <a class="p-explore__card js-fade-up" href="{{ url('/publications/') }}">
-          <i class="fa-solid fa-book-open p-explore__icon" aria-hidden="true"></i>
+          {{ icon("solid/book-open", "p-explore__icon") }}
           <span class="p-explore__title">Publications</span>
           <span class="p-explore__text">Journal articles and conference presentations ({{ stats.papers }} papers, {{ stats.talks }} presentations).</span>
           <span class="p-explore__more">View &rarr;</span>
         </a>
         <a class="p-explore__card js-fade-up" href="{{ url('/experience/') }}">
-          <i class="fa-solid fa-id-card p-explore__icon" aria-hidden="true"></i>
+          {{ icon("solid/id-card", "p-explore__icon") }}
           <span class="p-explore__title">Experience</span>
           <span class="p-explore__text">Career, research projects, education, skills, awards, and languages.</span>
           <span class="p-explore__more">View &rarr;</span>
@@ -144,7 +144,7 @@
         </div>
         {% for link in profile.links if link.get("url") %}
         <div class="p-contact__item">
-          <span class="p-contact__label"><i class="{{ link.icon }}" aria-hidden="true"></i> {{ link.label }}</span>
+          <span class="p-contact__label">{{ icon(link.icon) }} {{ link.label }}</span>
           <a class="p-contact__link" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.display }}</a>
         </div>
         {% endfor %}

@@ -12,19 +12,19 @@ email_display: rintaro.karashima[at]gmail.com
 # SNS / profile links (Hero, Contact). Leave url empty to hide.
 links:
   - label: LinkedIn
-    icon: fa-brands fa-linkedin
+    icon: brands/linkedin
     url: https://www.linkedin.com/in/rintaro-karashima/
     display: linkedin.com/in/rintaro-karashima
   - label: GitHub
-    icon: fa-brands fa-github
+    icon: brands/github
     url: https://github.com/RintaroKARASHIMA
     display: github.com/RintaroKARASHIMA
   - label: CSH Profile
-    icon: fa-solid fa-building-columns
+    icon: solid/building-columns
     url: https://csh.ac.at/rintaro-karashima/
     display: csh.ac.at/rintaro-karashima
   - label: Instagram
-    icon: fa-brands fa-instagram
+    icon: brands/instagram
     url: https://www.instagram.com/rintarokarashima/
     display: instagram.com/rintarokarashima
 
@@ -50,21 +50,21 @@ interest_tags:
 
 # Cards in the "Research Interests" section
 interests:
-  - icon: fa-solid fa-diagram-project
+  - icon: solid/diagram-project
     title: COMPLEX NETWORKS
     title_ja: 複雑ネットワーク
     text: >-
       Applying network science to understand the structure and dynamics of complex systems — from technological
       innovation ecosystems to corporate collaboration graphs. My research explores how connectivity patterns drive
       robustness, efficiency, and the emergence of macro-level behavior from micro-level interactions.
-  - icon: fa-solid fa-magnifying-glass-chart
+  - icon: solid/magnifying-glass-chart
     title: PATENT DATA ANALYSIS
     title_ja: 特許データ解析
     text: >-
       Mining large-scale patent databases to reveal the architecture of technological knowledge. By mapping citation
       networks and classification structures, I investigate how innovation complexity shapes competitive landscapes and
       drives industrial evolution — with a focus on quantifying technological diversity and specialization.
-  - icon: fa-solid fa-microchip
+  - icon: solid/microchip
     title: COMPUTER SCIENCE
     title_ja: コンピュータサイエンス
     text: >-
