@@ -1724,3 +1724,34 @@ html.is-menu-open {
     grid-template-columns: 200px 1fr;
   }
 }
+
+/* Publication materials & details */
+.c-link-btn--file::before {
+  content: "PDF ";
+  font-size: 0.85em;
+  opacity: 0.6;
+}
+
+.c-pub-item__details {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.c-pub-item__details summary {
+  cursor: pointer;
+  width: fit-content;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+}
+
+.c-pub-item__details summary:hover {
+  color: var(--accent);
+}
+
+.c-pub-item__details p {
+  margin-top: 6px;
+  line-height: 1.75;
+}

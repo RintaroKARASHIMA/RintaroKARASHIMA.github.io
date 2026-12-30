@@ -75,6 +75,17 @@ PUB_TYPES = {
     "poster": ("Poster", "poster"),
 }
 
+# Publication link keys in display order -> button label
+LINK_TYPES = [
+    ("arxiv", "arXiv"),
+    ("paper", "Paper"),
+    ("abstract", "Abstract"),
+    ("poster", "Poster"),
+    ("slides", "Slides"),
+    ("code", "Code"),
+    ("url", "Website"),
+]
+
 EXPERIENCE_TYPES = {
     "work": "Work",
     "research": "Research Project",
@@ -183,6 +194,8 @@ def build() -> None:
             site=SITE,
             page=page,
             nav=NAV,
+            link_types=LINK_TYPES,
+            show_summary=False,
             url=functools.partial(relative_url, page_url=page["url"]),
             year=dt.date.today().year,
             **context,

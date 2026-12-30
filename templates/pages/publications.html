@@ -1,14 +1,7 @@
 {% extends "page.html" %}
-{% set notion = "https://rintaro-karashima.notion.site/Research-Publication-2416451860ba804890daf80f36fb6bb5" %}
 {% block content %}
 <section class="l-section l-section--tight">
   <div class="l-inner">
-    <p class="p-pub-note">
-      Presentation materials and manuscripts are currently available on
-      <a href="{{ notion }}" target="_blank" rel="noopener">Notion</a>.
-      / 各学会の発表資料・原稿は <a href="{{ notion }}" target="_blank" rel="noopener">Notion</a> でご覧いただけます。
-    </p>
-
     <div class="c-filter js-pub-filter" role="group" aria-label="Filter by type">
       <button type="button" class="c-filter__btn is-active" data-filter="all" aria-pressed="true">All</button>
       <button type="button" class="c-filter__btn" data-filter="paper" aria-pressed="false">Journal / Preprint</button>
@@ -20,7 +13,7 @@
     <div class="p-pub-year js-pub-year">
       <h2 class="p-pub-year__title">{{ year }}</h2>
       <ul class="c-pub-list">
-        {% for p in pubs %}{% include "partials/pub_item.html" %}{% endfor %}
+        {% set show_summary = true %}{% for p in pubs %}{% include "partials/pub_item.html" %}{% endfor %}
       </ul>
     </div>
     {% endfor %}

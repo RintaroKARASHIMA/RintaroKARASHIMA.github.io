@@ -1,4 +1,4 @@
-{# expects: p (a publication) #}
+{# expects: p (a publication); optional show_summary to render the "Details" toggle #}
 {% set has_title = p.get("title") %}
 {% set main = p.title if has_title else p.venue %}
 {% set sub = p.get("venue") if has_title else none %}
@@ -27,11 +27,17 @@
     {{- p.get("location") or "" -}}
   </p>
   {% endif %}
+  {% if show_summary and p.get("summary") %}
+  <details class="c-pub-item__details">
+    <summary>Details</summary>
+    <p>{{ p.summary }}</p>
+  </details>
+  {% endif %}
   {% if p.get("note") %}<p class="c-pub-item__note">{{ icon("solid/star") }} {{ p.note }}</p>{% endif %}
   {% if links %}
   <div class="c-pub-item__links">
-    {% for key, label in [("arxiv", "arXiv"), ("pdf", "PDF"), ("slides", "Slides"), ("url", "Website")] if links.get(key) %}
-    <a class="c-link-btn" href="{{ links[key] }}" target="_blank" rel="noopener">{{ label }}</a>
+    {% for key, label in link_types if links.get(key) %}
+    <a class="c-link-btn{{ ' c-link-btn--file' if links[key].endswith('.pdf') }}" href="{{ url(links[key]) }}" target="_blank" rel="noopener">{{ label }}</a>
     {% endfor %}
   </div>
   {% endif %}

@@ -2,7 +2,9 @@
 # date: used for sorting and year grouping. date_text: shown as-is.
 # title: paper / presentation title. If empty, the venue is shown as the main line.
 # refereed: true for peer-reviewed items
-# links: arxiv / pdf / slides / url (leave out to hide)
+# summary: optional overview, shown on the Publications page under "Details"
+# links: arxiv / paper / abstract / poster / slides / code / url (leave out to hide)
+#        local files live in static/files/publications/ and are written as /files/publications/<name>.pdf
 
 - type: journal
   status: Under Review
@@ -25,36 +27,43 @@
   venue: Scientific Reports
   links:
     arxiv: https://arxiv.org/abs/2504.11932
+    code: https://github.com/RintaroKARASHIMA/KCIinJapaneseFirms
 
 - type: oral
   lang: en
   date: 2026-01-21
   date_text: Jan. 21–23, 2026
-  title: "Measuring Prefectural Fitness Using Japanese Patent Data"
+  title: "Technological Fitness and Regional Economic Growth: Evidence from Japanese Prefectures"
   venue: 31st International Symposium on Artificial Life and Robotics / 11th International Symposium on BioComplexity (AROB-ISBC 2026)
   location: B-Con Plaza, Beppu, Oita, Japan
   links:
+    paper: /files/publications/arob2026_paper.pdf
+    slides: /files/publications/arob2026_slides.pdf
     url: https://isarob.org/symposium/
 
 - type: oral
   lang: en
   date: 2025-12-09
   date_text: Dec. 9–11, 2025
-  title: "Economic Growth and Fitness based on Patent Data in Japanese Prefecture"
+  title: "Regional Fitness and Economic Growth from Japanese Patent Data"
   refereed: true
   venue: The 14th International Conference on Complex Networks and their Applications
   location: Binghamton University, USA
   links:
+    paper: /files/publications/cna2025_paper.pdf
+    slides: /files/publications/cna2025_slides.pdf
     url: https://complexnetworks.org/
 
 - type: poster
   lang: ja
   date: 2025-10-18
   date_text: Oct. 18, 2025
-  title: "特許データを用いた二部グラフ解析に基づく国内都道府県の知識洗練性"
+  title: "特許データに基づく都道府県の知識洗練性"
   venue: Info Hokkaido 2025
   location: Muroran Institute of Technology, Japan
   links:
+    paper: /files/publications/infohokkaido2025_paper.pdf
+    poster: /files/publications/infohokkaido2025_poster.pdf
     url: https://hokkaido.ipsj.or.jp/info2025/
 
 - type: oral
@@ -65,6 +74,7 @@
   venue: The Institute of Electronics, Information and Communication Engineers (IEICE) Society Conference 2025
   location: Okayama, Japan
   links:
+    paper: /files/publications/ieice2025_paper.pdf
     url: https://www.ieice.org/jpn_r/activities/taikai/society/2025/en/
 
 - type: oral
@@ -73,9 +83,14 @@
   date_text: Jan. 22–24, 2025
   title: "Revealing Technological Complexity in Japan: A Bipartite Network Approach on Corporate Patents"
   note: Recommended for journal publication
+  summary: >-
+    Received the Journal Recommendation, awarded to one presenter per session among 443 participants.
   venue: 30th International Symposium on Artificial Life and Robotics / 10th International Symposium on BioComplexity (AROB-ISBC 2025)
   location: B-Con Plaza, Beppu, Oita, Japan
   links:
+    paper: /files/publications/arob2025_paper.pdf
+    abstract: /files/publications/arob2025_abstract.pdf
+    slides: /files/publications/arob2025_slides.pdf
     url: https://isarob.org/symposium/index.php?main_page=timetable#GS11
 
 - type: oral
@@ -84,8 +99,12 @@
   date_text: Sep. 4–6, 2024
   title: "日本法人が持つ技術の複雑性"
   venue: The 23rd Forum on Information Technology (FIT 2024)
-  location: Hiroshima Institute of Technology, Japan
+  location: Hiroshima Institute of Technology, Japan (presented online)
+  summary: >-
+    Presented online, as the conference overlapped with the Conference on Complex Systems 2024 in Exeter.
   links:
+    abstract: /files/publications/fit2024_abstract.pdf
+    slides: /files/publications/fit2024_slides.pdf
     url: https://www.ipsj.or.jp/event/fit/fit2024/
 
 - type: poster
@@ -97,7 +116,12 @@
   venue: Conference on Complex Systems (CCS 2024)
   location: University of Exeter, England
   note: 5th place among 55 poster presenters
+  summary: >-
+    Presented in the two-hour poster session with 55 presenters. Placed 5th by attendee sticker votes
+    (unofficial; top among Japanese presenters), and exchanged feedback with 35 researchers from 13 countries.
   links:
+    abstract: /files/publications/ccs2024_abstract.pdf
+    poster: /files/publications/ccs2024_poster.pdf
     url: https://ccs24.cssociety.org/
 
 - type: poster
@@ -108,6 +132,8 @@
   venue: The Econophysics Colloquium 2024
   location: Complexity Science Hub, Vienna, Austria
   links:
+    abstract: /files/publications/econophysics2024_abstract.pdf
+    poster: /files/publications/econophysics2024_poster.pdf
     url: https://csh.ac.at/events/econophysics-colloquium-2024/
 
 - type: poster
@@ -117,5 +143,10 @@
   title: "知識複雑性指標による日本国内の法人の評価"
   venue: The 19th Network Ecology Symposium
   location: Nagasaki University, Japan
+  summary: >-
+    Presented in the day-2 poster session alongside 18 presenters from network science, information and
+    communication, statistical physics, algorithms, biology, economics, and sociology.
   links:
+    abstract: /files/publications/neteco19_abstract.pdf
+    poster: /files/publications/neteco19_poster.pdf
     url: https://www.neteco.jp/sympo19
