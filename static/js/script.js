@@ -73,6 +73,13 @@ function closeMobileMenu() {
   if (!btnMenu || !globalNav) return;
   btnMenu.classList.remove("is-active");
   globalNav.classList.remove("is-show");
+  setMenuState(false);
+}
+
+function setMenuState(open) {
+  document.documentElement.classList.toggle("is-menu-open", open);
+  document.querySelector(".l-header")?.classList.toggle("is-menu-open", open);
+  document.querySelector(".js-btn-menu")?.setAttribute("aria-expanded", open ? "true" : "false");
 }
 
 function initMobileMenu() {
@@ -81,9 +88,16 @@ function initMobileMenu() {
   if (!btnMenu || !globalNav) return;
 
   btnMenu.addEventListener("click", () => {
-    btnMenu.classList.toggle("is-active");
-    globalNav.classList.toggle("is-show");
+    const open = !globalNav.classList.contains("is-show");
+    btnMenu.classList.toggle("is-active", open);
+    globalNav.classList.toggle("is-show", open);
+    setMenuState(open);
   });
+
+  // close when a menu link is followed, on Escape, or when resizing back to desktop
+  globalNav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMobileMenu));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMobileMenu(); });
+  window.matchMedia("(min-width: 769px)").addEventListener("change", (e) => { if (e.matches) closeMobileMenu(); });
 }
 
 // ============================================================

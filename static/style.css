@@ -24,6 +24,9 @@
   --radius-lg:  28px;
   --radius-full: 9999px;
 
+  --container:   1320px;
+  --gutter:      clamp(20px, 4vw, 56px);
+
   --header-h:    86px;
   --header-h-sm: 64px;
 }
@@ -109,14 +112,14 @@ img {
    Layout
    ============================================================ */
 .l-inner {
-  max-width: 1140px;
+  max-width: calc(var(--container) + var(--gutter) * 2);
   margin: 0 auto;
-  padding: 0 30px;
+  padding: 0 var(--gutter);
 }
 
-@media screen and (max-width: 768px) {
-  .l-inner {
-    padding: 0 20px;
+@media screen and (min-width: 1600px) {
+  :root {
+    --container: 1480px;
   }
 }
 
@@ -140,9 +143,25 @@ img {
   justify-content: space-between;
   width: 100%;
   height: var(--header-h);
-  padding: 0 40px;
-  transition: height 0.35s ease, background 0.35s ease, backdrop-filter 0.35s ease, box-shadow 0.35s ease;
+  padding: 0 var(--gutter);
+  transition: height 0.35s ease;
   z-index: 100;
+}
+
+/* Frosted background lives on a pseudo-element: putting backdrop-filter on the header
+   itself would make it the containing block of the fixed full-screen mobile menu. */
+.l-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 rgba(0, 29, 66, 0.09);
+  transition: opacity 0.35s ease;
+  pointer-events: none;
 }
 
 @media screen and (max-width: 768px) {
@@ -154,10 +173,10 @@ img {
 
 .l-header.is-active {
   height: var(--header-h-sm);
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 1px 0 rgba(0, 29, 66, 0.09);
+}
+
+.l-header.is-active::before {
+  opacity: 1;
 }
 
 /* Logo goes white over hero, reverts when header is active */
@@ -169,6 +188,19 @@ img {
 
 .l-header.is-active .c-logo__img {
   filter: none;
+}
+
+.l-header.is-menu-open .c-logo__img {
+  filter: brightness(0) invert(1);
+}
+
+.l-header__logo {
+  position: relative;
+  z-index: 20;
+}
+
+html.is-menu-open {
+  overflow: hidden;
 }
 
 @media screen and (max-width: 768px) {
@@ -408,9 +440,13 @@ img {
 }
 
 @media screen and (max-width: 768px) {
-  .p-global-nav__link {
+  .p-global-nav__link,
+  .l-header.is-active .p-global-nav__link {
     color: var(--white);
     font-size: 1.1rem;
+  }
+  .l-header .p-global-nav__link.is-current {
+    color: var(--accent);
   }
   .p-global-nav__link::after {
     display: none;
@@ -507,8 +543,6 @@ img {
   position: relative;
   color: var(--white);
   padding: calc(var(--header-h) + 72px) 0 96px;
-  min-height: 100vh;
-  min-height: 100dvh;
   display: flex;
   align-items: center;
   background:
@@ -530,9 +564,16 @@ img {
   pointer-events: none;
 }
 
+/* full-viewport hero only when the two-column layout is active */
+@media screen and (min-width: 961px) {
+  .p-profile {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+}
+
 @media screen and (max-width: 768px) {
   .p-profile {
-    min-height: 0;
     padding: calc(var(--header-h-sm) + 40px) 0 64px;
   }
 }
@@ -877,7 +918,7 @@ img {
 }
 
 .p-message {
-  max-width: 960px;
+  max-width: 1100px;
   margin-left: auto;
   margin-right: auto;
   background: var(--white);
@@ -1019,7 +1060,6 @@ img {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 12px;
 }
 
 .c-link-btn {
@@ -1499,8 +1539,13 @@ img {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 20px;
-  max-width: 860px;
   margin: 0 auto;
+}
+
+@media screen and (min-width: 1100px) {
+  .p-contact__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 @media screen and (max-width: 640px) {
@@ -1612,5 +1657,70 @@ img {
 @media screen and (max-width: 768px) {
   .u-sp-only {
     display: block;
+  }
+}
+
+/* ============================================================
+   Responsive: tablet & wide screens
+   ============================================================ */
+
+/* Tablet: 3 interest cards in 2 columns -> last card spans the full row */
+@media screen and (min-width: 601px) and (max-width: 960px) {
+  .c-card-wrapper--col3 > .c-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Tablet: tighter global nav so it fits beside the logo */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .p-global-nav__list { gap: 0 20px; }
+  .p-global-nav__item { font-size: 0.8rem; }
+  .l-header__logo { width: 170px; }
+}
+
+/* Cards stretch to equal height inside grids; links stay at the bottom */
+.c-pub-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.c-pub-item__links {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+/* Home: latest publications side by side */
+@media screen and (min-width: 1100px) {
+  .p-latest .c-pub-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+/* Publications page: two columns per year */
+@media screen and (min-width: 1200px) {
+  .p-pub-year .c-pub-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+/* Experience: skills in four columns, keep long bullet lines readable */
+@media screen and (min-width: 1280px) {
+  .p-skills {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.c-timeline__list {
+  max-width: 85ch;
+}
+
+/* Wide: timeline date column a bit wider */
+@media screen and (min-width: 1280px) {
+  .c-timeline__item {
+    grid-template-columns: 200px 1fr;
   }
 }
