@@ -994,6 +994,7 @@ html.is-menu-open {
 
 .c-pub-item[data-type="paper"] { border-left-color: var(--accent); }
 .c-pub-item[data-type="oral"]  { border-left-color: var(--primary); }
+.c-pub-item[data-type="thesis"] { border-left-color: #2a4f8f; }
 
 .c-pub-item:hover {
   box-shadow: var(--shadow-md);
@@ -1095,6 +1096,7 @@ html.is-menu-open {
 .c-badge--journal,
 .c-badge--preprint { background: rgba(233, 159, 29, 0.15); color: #8a6200; }
 .c-badge--oral     { background: rgba(0, 29, 66, 0.08);    color: var(--primary); }
+.c-badge--thesis   { background: rgba(46, 90, 160, 0.12); color: #2a4f8f; }
 .c-badge--poster   { background: rgba(113, 121, 149, 0.14); color: #4d5570; }
 .c-badge--refereed { background: rgba(46, 125, 90, 0.12); color: #23664a; }
 .c-badge--status   { background: transparent; border: 1px solid rgba(113, 121, 149, 0.4); color: var(--slate); }

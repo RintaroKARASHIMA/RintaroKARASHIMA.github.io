@@ -73,6 +73,7 @@ PUB_TYPES = {
     "preprint": ("Preprint", "paper"),
     "oral": ("Oral", "oral"),
     "poster": ("Poster", "poster"),
+    "thesis": ("Master's Thesis", "thesis"),
 }
 
 # Publication link keys in display order -> button label

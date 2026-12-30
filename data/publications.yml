@@ -1,4 +1,4 @@
-# type: journal | preprint | oral | poster
+# type: journal | preprint | oral | poster | thesis
 # date: used for sorting and year grouping. date_text: shown as-is.
 # title: paper / presentation title. If empty, the venue is shown as the main line.
 # refereed: true for peer-reviewed items
@@ -28,6 +28,16 @@
   links:
     arxiv: https://arxiv.org/abs/2504.11932
     code: https://github.com/RintaroKARASHIMA/KCIinJapaneseFirms
+
+- type: thesis
+  lang: ja
+  date: 2026-02-19
+  date_text: Feb. 19, 2026
+  title: "特許データに基づく技術の複雑性計算による法人と都道府県の評価"
+  venue: Master's Thesis Defense, Graduate School of Information Science, University of Hyogo
+  location: Kobe, Japan
+  links:
+    slides: /files/publications/master-thesis2026_slides.pdf
 
 - type: oral
   lang: en
