@@ -153,6 +153,14 @@ def icon(name: str, css_class: str = "") -> Markup:
     )
 
 
+def clean_output() -> None:
+    """Empty _site/ but keep the directory itself, so a preview server running
+    inside it (e.g. Live Server on Windows) does not block the rebuild."""
+    OUT_DIR.mkdir(exist_ok=True)
+    for child in OUT_DIR.iterdir():
+        shutil.rmtree(child) if child.is_dir() else child.unlink()
+
+
 def build() -> None:
     env = Environment(
         loader=FileSystemLoader(TEMPLATE_DIR),
@@ -166,9 +174,8 @@ def build() -> None:
 
     context = build_context(load_data())
 
-    if OUT_DIR.exists():
-        shutil.rmtree(OUT_DIR)
-    shutil.copytree(STATIC_DIR, OUT_DIR, ignore=shutil.ignore_patterns(*STATIC_EXCLUDE))
+    clean_output()
+    shutil.copytree(STATIC_DIR, OUT_DIR, ignore=shutil.ignore_patterns(*STATIC_EXCLUDE), dirs_exist_ok=True)
 
     for page in PAGES:
         template = env.get_template(f"pages/{page['template']}")
