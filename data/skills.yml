@@ -1,0 +1,47 @@
+- name: Coding
+  icon: fa-solid fa-code
+  items:
+    - label: Python
+      years: 5
+      note: Pandas, NumPy, SciPy, PyTorch, Matplotlib, statsmodels, NetworkX, MeCab, Flask
+    - label: R
+      years: 3
+      note: Statistical / econometric analysis
+    - label: Stata
+      years: 2
+    - label: MATLAB / Fortran / C++
+      years: 1
+      note: Simulation and memory-efficient parallel numerical computation
+
+- name: Web / Database
+  icon: fa-solid fa-globe
+  items:
+    - label: HTML / CSS
+      years: 3
+    - label: JavaScript
+      years: 2.5
+      note: Vanilla, Mermaid.js
+    - label: SQLite
+      years: 2
+
+- name: Server / Systems
+  icon: fa-solid fa-server
+  items:
+    - label: Linux / Unix
+      years: 2.5
+    - label: Google Apps Script
+      years: 3
+      note: Workflow automation
+    - label: Visual Basic
+      years: 1
+
+- name: Documents & Media
+  icon: fa-solid fa-file-lines
+  items:
+    - label: Microsoft Office
+      years: 7
+      note: Including macros
+    - label: Markdown / LaTeX
+      years: 2
+    - label: Adobe Premiere Pro
+      years: 2

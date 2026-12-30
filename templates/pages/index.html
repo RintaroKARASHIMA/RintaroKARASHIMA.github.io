@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% block body %}
+<!-- Hero: profile + summary -->
+<section class="p-profile" aria-label="Profile">
+  <div class="p-profile__inner l-inner">
+    <div class="p-profile__identity">
+      <p class="p-profile__eyebrow">{{ profile.eyebrow }}</p>
+      <h2 class="p-profile__name">{{ profile.name.en }}</h2>
+      <p class="p-profile__name-ja">{{ profile.name.ja }}</p>
+      <p class="p-profile__role">
+        {{ profile.role }} at <a href="{{ profile.affiliation.url }}" target="_blank" rel="noopener">{{ profile.affiliation.name }}</a>
+      </p>
+      {% with modifier = "light" %}{% include "partials/social_links.html" %}{% endwith %}
+      <div class="p-profile__actions">
+        <a class="c-btn c-btn--accent" href="{{ url(profile.cv) }}" target="_blank" rel="noopener">Download CV</a>
+        <a class="c-btn c-btn--ghost" href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <div class="p-profile__summary">
+      <div class="p-summary">
+        <div class="p-summary__block">
+          <p class="p-summary__label">Interests</p>
+          <ul class="c-tag-list">
+            {% for tag in profile.interest_tags %}<li class="c-tag">{{ tag }}</li>{% endfor %}
+          </ul>
+        </div>
+
+        {% if current_job %}
+        <div class="p-summary__block">
+          <p class="p-summary__label">Now</p>
+          <p class="p-summary__item"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+            <span><b>{{ current_job.role }}</b>, {{ current_job.org }}<small>{{ current_job.start | date }} &ndash; {{ current_job.end | date if current_job.end else "Present" }}</small></span>
+          </p>
+        </div>
+        {% endif %}
+
+        <div class="p-summary__block">
+          <p class="p-summary__label">Education</p>
+          {% for edu in education %}
+          <p class="p-summary__item"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+            <span><b>{{ edu.short }}</b>, {{ edu.institution }}<small>{{ edu.department }}, {{ edu.end | date("%Y") }}</small></span>
+          </p>
+          {% endfor %}
+        </div>
+
+        <div class="p-summary__stats">
+          {% for num, label in [(stats.papers, "Papers"), (stats.talks, "Presentations"), (stats.international, "International")] %}
+          <a class="p-stat" href="{{ url('/publications/') }}">
+            <span class="p-stat__num">{{ num }}</span><span class="p-stat__label">{{ label }}</span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="l-content">
+
+  <!-- Biography -->
+  <section class="p-biography l-section" id="biography">
+    <div class="l-inner">
+      <div class="c-section-heading js-fade-up">
+        <h2 class="c-heading-primary">biography<span class="c-heading-primary__sub">自己紹介</span></h2>
+      </div>
+      <div class="p-message js-fade-up">
+        <div class="p-message__heading">
+          <span class="p-message__underline">{{ profile.bio_heading }}</span>
+        </div>
+        <div class="p-message__text"><p>{{ profile.bio | safe }}</p></div>
+      </div>
+      <div class="u-center js-fade-up">
+        <a href="{{ url('/experience/') }}" class="c-btn">Experience</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Interests -->
+  <section class="p-interest l-section" id="interest">
+    <div class="l-inner">
+      <div class="c-section-heading js-fade-up">
+        <h2 class="c-heading-primary">interest<span class="c-heading-primary__sub">主な興味・関心</span></h2>
+      </div>
+      <div class="c-card-wrapper c-card-wrapper--col3">
+        {% for item in profile.interests %}
+        <div class="c-card js-fade-up">
+          <div class="c-card__icon-wrapper"><i class="{{ item.icon }} c-card__icon" aria-hidden="true"></i></div>
+          <div class="c-card__body">
+            <div class="c-card__title">{{ item.title }}<br>{{ item.title_ja }}</div>
+            <div class="c-card__text"><p>{{ item.text }}</p></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Publications -->
+  <section class="p-latest l-section" id="publication">
+    <div class="l-inner">
+      <div class="c-section-heading js-fade-up">
+        <h2 class="c-heading-primary">latest publications<span class="c-heading-primary__sub">最新の研究実績</span></h2>
+      </div>
+      <ul class="c-pub-list js-fade-up">
+        {% for p in publications[:3] %}{% include "partials/pub_item.html" %}{% endfor %}
+      </ul>
+      <div class="u-center js-fade-up">
+        <a href="{{ url('/publications/') }}" class="c-btn">All publications</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Explore -->
+  <section class="p-explore l-section">
+    <div class="l-inner">
+      <div class="p-explore__grid">
+        <a class="p-explore__card js-fade-up" href="{{ url('/publications/') }}">
+          <i class="fa-solid fa-book-open p-explore__icon" aria-hidden="true"></i>
+          <span class="p-explore__title">Publications</span>
+          <span class="p-explore__text">Journal articles and conference presentations ({{ stats.papers }} papers, {{ stats.talks }} presentations).</span>
+          <span class="p-explore__more">View &rarr;</span>
+        </a>
+        <a class="p-explore__card js-fade-up" href="{{ url('/experience/') }}">
+          <i class="fa-solid fa-id-card p-explore__icon" aria-hidden="true"></i>
+          <span class="p-explore__title">Experience</span>
+          <span class="p-explore__text">Career, research projects, education, skills, awards, and languages.</span>
+          <span class="p-explore__more">View &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="p-contact" id="contact">
+    <div class="l-inner">
+      <div class="c-section-heading js-fade-up">
+        <h2 class="c-heading-primary">contact / SNS<span class="c-heading-primary__sub">お問い合わせ / 各種SNS</span></h2>
+      </div>
+      <div class="p-contact__grid js-fade-up">
+        <div class="p-contact__item">
+          <span class="p-contact__label">E-mail</span>
+          <span class="p-contact__value">{{ profile.email_display }}<br><small>(Please convert "[at]" into "@".)</small></span>
+        </div>
+        {% for link in profile.links if link.get("url") %}
+        <div class="p-contact__item">
+          <span class="p-contact__label"><i class="{{ link.icon }}" aria-hidden="true"></i> {{ link.label }}</span>
+          <a class="p-contact__link" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.display }}</a>
+        </div>
+        {% endfor %}
+        <div class="p-contact__item">
+          <span class="p-contact__label">Affiliation</span>
+          <span class="p-contact__value">{{ profile.role }}<br>{{ profile.affiliation.name }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+{% endblock %}

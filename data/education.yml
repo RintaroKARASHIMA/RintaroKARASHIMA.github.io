@@ -1,0 +1,27 @@
+- degree: M.S. in Information Science
+  short: M.S.
+  institution: University of Hyogo
+  department: Graduate School of Information Science
+  start: 2024-04-01
+  end: 2026-03-31
+  gpa: "3.67"
+  supervisor:
+    name: Prof. Hiroyasu Inoue
+    url: https://prodigium.jp/personal/
+  bullets:
+    - Identified key technological fields in Japan by evaluating their scarcity and spillover.
+    - Analyzed over 2.4 million patents with network science, examining indices derived from over 2,000 parameter combinations along with their historical context.
+    - Extended traditional approaches to provide robust evaluations in finer technological fields, revealing more accurate technological trends.
+
+- degree: B.A. in Social Information Science
+  short: B.A.
+  institution: University of Hyogo
+  department: School of Social Information Science
+  start: 2020-04-01
+  end: 2024-03-31
+  gpa: "3.29"
+  bullets:
+    - "Major: Economics / Minor: Complex Networks"
+    - "Thesis: Knowledge Complexity in Japanese Corporations — identifying corporations that drive the diffusion of innovation in Japanese industrial networks."
+    - Studied system and application development, statistics, machine learning, and data mining.
+    - Member of a data analysis study group; won awards in internal and external competitions.

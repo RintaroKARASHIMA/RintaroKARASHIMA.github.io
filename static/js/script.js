@@ -32,34 +32,34 @@ function initHeaderScroll() {
 }
 
 // ============================================================
-// Smooth Scroll for anchor links (with header offset)
+// Smooth Scroll for same-page anchor links (with header offset)
+// Handles both "#id" and "/#id" when already on that page.
 // ============================================================
+function scrollToHash(hash) {
+  if (!hash || hash === "#") {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return true;
+  }
+  const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+  if (!target) return false;
+  const headerH = parseInt(
+    getComputedStyle(document.documentElement).getPropertyValue("--header-h-sm").trim() || "64"
+  );
+  const top = target.getBoundingClientRect().top + window.scrollY - headerH;
+  window.scrollTo({ top, behavior: "smooth" });
+  return true;
+}
+
 function initSmoothScroll() {
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  document.querySelectorAll('a[href*="#"]').forEach((anchor) => {
     anchor.addEventListener("click", (e) => {
-      const href = anchor.getAttribute("href");
-      if (!href || href === "#") {
+      const url = new URL(anchor.href, window.location.href);
+      const samePage = url.origin === window.location.origin && url.pathname === window.location.pathname;
+      if (!samePage) return;
+      if (scrollToHash(url.hash)) {
         e.preventDefault();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        return;
+        closeMobileMenu();
       }
-
-      const target = document.querySelector(href);
-      if (!target) return;
-
-      e.preventDefault();
-
-      const headerH = parseInt(
-        getComputedStyle(document.documentElement)
-          .getPropertyValue("--header-h-sm")
-          .trim() || "64"
-      );
-      const top = target.getBoundingClientRect().top + window.scrollY - headerH;
-
-      window.scrollTo({ top, behavior: "smooth" });
-
-      // Close mobile menu if open
-      closeMobileMenu();
     });
   });
 }
@@ -103,6 +103,36 @@ function initPageTop() {
 }
 
 // ============================================================
+// Publications: filter by type
+// ============================================================
+function initPubFilter() {
+  const filter = document.querySelector(".js-pub-filter");
+  if (!filter) return;
+  const buttons = filter.querySelectorAll("[data-filter]");
+  const years = document.querySelectorAll(".js-pub-year");
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const type = btn.dataset.filter;
+      buttons.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      years.forEach((year) => {
+        let visible = 0;
+        year.querySelectorAll(".c-pub-item").forEach((item) => {
+          const show = type === "all" || item.dataset.type === type;
+          item.hidden = !show;
+          if (show) visible++;
+        });
+        year.hidden = visible === 0;
+      });
+    });
+  });
+}
+
+// ============================================================
 // Init
 // ============================================================
 document.addEventListener("DOMContentLoaded", () => {
@@ -111,4 +141,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initSmoothScroll();
   initMobileMenu();
   initPageTop();
+  initPubFilter();
 });

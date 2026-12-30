@@ -1,0 +1,4 @@
+{% for label, href in nav %}
+{% set current = href == page.url %}
+<li class="{{ prefix }}__item"><a class="{{ prefix }}__link{{ ' is-current' if current }}" href="{{ url(href) }}"{{ ' aria-current="page"'|safe if current }}>{{ label }}</a></li>
+{% endfor %}

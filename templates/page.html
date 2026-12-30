@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="p-page-header">
+  <div class="l-inner">
+    <h1 class="p-page-header__title">{{ page.title }}<span class="p-page-header__sub">{{ page.title_ja }}</span></h1>
+    {% if page.get("lead") %}<p class="p-page-header__lead">{{ page.lead }}</p>{% endif %}
+  </div>
+</div>
+<main class="l-content">
+  {% block content %}{% endblock %}
+</main>
+{% endblock %}

@@ -1,1 +1,7 @@
 /desktop.ini
+# Private documents (contain personal info) - never publish
+*履歴書*.pdf
+
+# Build output
+_site/
+__pycache__/

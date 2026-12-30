@@ -1,0 +1,121 @@
+# type: journal | preprint | oral | poster
+# date: used for sorting and year grouping. date_text: shown as-is.
+# title: paper / presentation title. If empty, the venue is shown as the main line.
+# refereed: true for peer-reviewed items
+# links: arxiv / pdf / slides / url (leave out to hide)
+
+- type: journal
+  status: Under Review
+  lang: en
+  date: 2026-06-01
+  date_text: arXiv, Jun. 2026
+  authors: [Rintaro Karashima, Hiroyasu Inoue]
+  title: Technological Fitness and Regional Growth in Japan
+  links:
+    arxiv: https://arxiv.org/abs/2606.07202
+
+- type: journal
+  status: Under Review
+  lang: en
+  date: 2025-04-01
+  date_text: arXiv, Apr. 2025
+  authors: [Rintaro Karashima, Hiroyasu Inoue]
+  title: Technological Complexity Based on Japanese Patent Data
+  refereed: true
+  venue: Scientific Reports
+  links:
+    arxiv: https://arxiv.org/abs/2504.11932
+
+- type: oral
+  lang: en
+  date: 2026-01-21
+  date_text: Jan. 21–23, 2026
+  title: "Measuring Prefectural Fitness Using Japanese Patent Data"
+  venue: 31st International Symposium on Artificial Life and Robotics / 11th International Symposium on BioComplexity (AROB-ISBC 2026)
+  location: B-Con Plaza, Beppu, Oita, Japan
+  links:
+    url: https://isarob.org/symposium/
+
+- type: oral
+  lang: en
+  date: 2025-12-09
+  date_text: Dec. 9–11, 2025
+  title: "Economic Growth and Fitness based on Patent Data in Japanese Prefecture"
+  refereed: true
+  venue: The 14th International Conference on Complex Networks and their Applications
+  location: Binghamton University, USA
+  links:
+    url: https://complexnetworks.org/
+
+- type: poster
+  lang: ja
+  date: 2025-10-18
+  date_text: Oct. 18, 2025
+  title: "特許データを用いた二部グラフ解析に基づく国内都道府県の知識洗練性"
+  venue: Info Hokkaido 2025
+  location: Muroran Institute of Technology, Japan
+  links:
+    url: https://hokkaido.ipsj.or.jp/info2025/
+
+- type: oral
+  lang: en
+  date: 2025-09-08
+  date_text: Sep. 8–12, 2025
+  title: "Mapping Technological Complexity through Corporate Patent Analysis"
+  venue: The Institute of Electronics, Information and Communication Engineers (IEICE) Society Conference 2025
+  location: Okayama, Japan
+  links:
+    url: https://www.ieice.org/jpn_r/activities/taikai/society/2025/en/
+
+- type: oral
+  lang: en
+  date: 2025-01-22
+  date_text: Jan. 22–24, 2025
+  title: "Revealing Technological Complexity in Japan: A Bipartite Network Approach on Corporate Patents"
+  note: Recommended for journal publication
+  venue: 30th International Symposium on Artificial Life and Robotics / 10th International Symposium on BioComplexity (AROB-ISBC 2025)
+  location: B-Con Plaza, Beppu, Oita, Japan
+  links:
+    url: https://isarob.org/symposium/index.php?main_page=timetable#GS11
+
+- type: oral
+  lang: ja
+  date: 2024-09-04
+  date_text: Sep. 4–6, 2024
+  title: "日本法人が持つ技術の複雑性"
+  venue: The 23rd Forum on Information Technology (FIT 2024)
+  location: Hiroshima Institute of Technology, Japan
+  links:
+    url: https://www.ipsj.or.jp/event/fit/fit2024/
+
+- type: poster
+  lang: en
+  date: 2024-09-02
+  date_text: Sep. 2–6, 2024
+  title: "Complexity of Technologies in Japanese Corporations"
+  refereed: true
+  venue: Conference on Complex Systems (CCS 2024)
+  location: University of Exeter, England
+  note: 5th place among 55 poster presenters
+  links:
+    url: https://ccs24.cssociety.org/
+
+- type: poster
+  lang: en
+  date: 2024-06-03
+  date_text: Jun. 3–5, 2024
+  title: "Complexity of Technologies in Japanese Corporations"
+  venue: The Econophysics Colloquium 2024
+  location: Complexity Science Hub, Vienna, Austria
+  links:
+    url: https://csh.ac.at/events/econophysics-colloquium-2024/
+
+- type: poster
+  lang: ja
+  date: 2024-02-28
+  date_text: Feb. 28–29, 2024
+  title: "知識複雑性指標による日本国内の法人の評価"
+  venue: The 19th Network Ecology Symposium
+  location: Nagasaki University, Japan
+  links:
+    url: https://www.neteco.jp/sympo19

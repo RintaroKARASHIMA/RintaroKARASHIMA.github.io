@@ -1,0 +1,126 @@
+{% extends "page.html" %}
+{% block content %}
+<div class="p-cv-actions">
+  <div class="l-inner">
+    <a class="c-btn" href="{{ url(profile.cv) }}" target="_blank" rel="noopener">Download CV</a>
+  </div>
+</div>
+
+{% if experience %}
+<section class="l-section l-section--tight" id="career">
+  <div class="l-inner">
+    <h2 class="c-heading-secondary js-fade-up"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Career<span>職歴・研究プロジェクト・課外活動</span></h2>
+    <ol class="c-timeline">
+      {% for job in experience %}
+      <li class="c-timeline__item js-fade-up">
+        <p class="c-timeline__date">{{ job.start | date }} &ndash; {{ job.end | date if job.end else "Present" }}</p>
+        <div class="c-timeline__body">
+          <p class="c-timeline__title">{{ job.role }} <span class="c-badge c-badge--{{ job.type }}">{{ job.type_label }}</span></p>
+          <p class="c-timeline__org">
+            {%- if job.get("url") %}<a href="{{ job.url }}" target="_blank" rel="noopener">{{ job.org }}</a>{% else %}{{ job.org }}{% endif -%}
+            {%- if job.get("location") %}<span> &middot; {{ job.location }}</span>{% endif -%}
+          </p>
+          {% if job.get("bullets") %}
+          <ul class="c-timeline__list">
+            {% for b in job.bullets %}<li>{{ b }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
+
+{% if education %}
+<section class="l-section l-section--tight l-section--gray" id="education">
+  <div class="l-inner">
+    <h2 class="c-heading-secondary js-fade-up"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Education<span>学歴</span></h2>
+    <ol class="c-timeline">
+      {% for edu in education %}
+      <li class="c-timeline__item js-fade-up">
+        <p class="c-timeline__date">{{ edu.start | date }} &ndash; {{ edu.end | date }}</p>
+        <div class="c-timeline__body">
+          <p class="c-timeline__title">{{ edu.degree }}</p>
+          <p class="c-timeline__org">{{ edu.institution }}<span> &middot; {{ edu.department }}</span></p>
+          <p class="c-timeline__meta">
+            {%- if edu.get("gpa") %}<span>GPA {{ edu.gpa }}</span>{% endif -%}
+            {%- if edu.get("supervisor") %}<span>Supervisor: <a href="{{ edu.supervisor.url }}" target="_blank" rel="noopener">{{ edu.supervisor.name }}</a></span>{% endif -%}
+          </p>
+          {% if edu.get("bullets") %}
+          <ul class="c-timeline__list">
+            {% for b in edu.bullets %}<li>{{ b }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
+
+{% if skills %}
+<section class="l-section l-section--tight" id="skills">
+  <div class="l-inner">
+    <h2 class="c-heading-secondary js-fade-up"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Skills<span>スキル</span></h2>
+    <div class="p-skills">
+      {% for group in skills %}
+      <div class="p-skills__group js-fade-up">
+        <p class="p-skills__name"><i class="{{ group.icon }}" aria-hidden="true"></i> {{ group.name }}</p>
+        <ul class="p-skills__list">
+          {% for s in group["items"] %}
+          <li class="p-skills__item">
+            <span class="p-skills__label">{{ s.label }}</span>
+            <span class="p-skills__years">{{ s.years }} yr{{ "s" if s.years > 1 }}</span>
+            {% if s.get("note") %}<span class="p-skills__note">{{ s.note }}</span>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if awards or languages %}
+<section class="l-section l-section--tight l-section--gray" id="awards">
+  <div class="l-inner p-cv-split">
+    {% if awards %}
+    <div class="p-cv-split__col">
+      <h2 class="c-heading-secondary js-fade-up"><i class="fa-solid fa-trophy" aria-hidden="true"></i> Awards<span>受賞</span></h2>
+      <ul class="p-awards">
+        {% for a in awards %}
+        <li class="p-awards__item js-fade-up">
+          <i class="{{ a.get('icon') or 'fa-solid fa-award' }} p-awards__icon" aria-hidden="true"></i>
+          <div>
+            <p class="p-awards__title">{% if a.get("url") %}<a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.title }}</a>{% else %}{{ a.title }}{% endif %}</p>
+            <p class="p-awards__meta">{{ a.awarder }}{% if a.get("year") %} &middot; {{ a.year }}{% endif %}</p>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    {% if languages %}
+    <div class="p-cv-split__col" id="languages">
+      <h2 class="c-heading-secondary js-fade-up"><i class="fa-solid fa-language" aria-hidden="true"></i> Languages<span>言語</span></h2>
+      <ul class="p-langs">
+        {% for l in languages %}
+        <li class="p-langs__item js-fade-up">
+          <span class="p-langs__name">{{ l.name }}</span>
+          <span class="p-langs__label">{{ l.label }}</span>
+          <span class="c-meter" role="img" aria-label="{{ l.level }} of 5">
+            {%- for i in range(1, 6) %}<span class="c-meter__dot{{ ' is-on' if i <= l.level }}"></span>{% endfor -%}
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,64 @@
+# type: work | research | internship | extracurricular | part-time
+# end: leave empty for "Present"
+
+# TODO: confirm start month and replace the bullet with actual responsibilities
+- role: Data Scientist
+  org: Hutzper Inc.
+  url: https://hutzper.com/
+  type: work
+  location: Japan
+  start: 2026-04-01
+  end:
+  bullets:
+    - Developing AI solutions as a data scientist at a Japanese AI startup.
+
+- role: Engineer
+  org: Patent Bibliographic Data Digitization Project
+  type: research
+  location: University of Hyogo / Waseda University / The University of Tokyo
+  start: 2025-01-01
+  end:
+  bullets:
+    - Research project digitizing Japanese patent bibliographic records from the Meiji to Showa eras (1885–1954) to build and analyze a database.
+    - As the team's only engineer among five members from three labs, handle all data processing — analyzing missing-value patterns in dates and company names, unifying schemas that differ by era — and report to the whole team.
+
+- role: Data Scientist (Internship)
+  org: D.A.Consortium Inc.
+  type: internship
+  location: Tokyo, Japan
+  start: 2022-07-01
+  end: 2022-09-30
+  bullets:
+    - Forecasted page views of owned-media blog articles with time-series models (3rd most accurate among 11 interns).
+    - Analyzed article content and site structure with natural language processing, and proposed an improved application-form layout to increase document requests.
+
+- role: Co-founder, CTO
+  org: chacole LLC (now chacole Inc.)
+  type: work
+  location: Kyoto, Japan
+  start: 2021-11-01
+  end: 2023-03-31
+  bullets:
+    - Co-founded, with five high-school student-council peers, a company developing “CABOCHA”, an iOS application that visualizes CO2 emission and reduction in daily life.
+    - As the sole engineer, built the website and internal/external systems, and designed CABOCHA's data infrastructure and API.
+
+- role: Creator / Engineer
+  org: Mielka Non-Profit Organization
+  type: extracurricular
+  location: Kyoto, Japan
+  start: 2020-04-01
+  end: 2023-03-31
+  bullets:
+    - Worked to boost youth political engagement through education and technology from a neutral stance.
+    - Built the database for “JAPAN CHOICE”, an election-information visualization site that won the Grand Prize at the Japan Internet Media Awards 2022, and edited its promotional videos.
+    - Wrote scripts and edited videos for YouTube.
+
+- role: Private Tutor (Part-time)
+  org: Asunaro Co., Ltd.
+  type: part-time
+  location: Osaka, Japan
+  start: 2020-06-01
+  end: 2022-03-31
+  bullets:
+    - Led two students to pass the entrance exams of their first-choice high schools.
+    - Created original materials for all subjects and managed learning plans.

@@ -1,0 +1,81 @@
+{% set page_title = (page.title ~ " | " ~ site.title) if page.get("title") else site.title %}
+{% set page_desc = page.get("description") or site.description %}
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+  <head prefix="og: https://ogp.me/ns#">
+    <meta charset="UTF-8" />
+    <title>{{ page_title }}</title>
+    <meta name="keywords" content="辛嶋,凜太郎,Rintaro,Karashima" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
+    <meta name="description" content="{{ page_desc }}" />
+    <link rel="canonical" href="{{ site.url ~ page.url }}" />
+    <!-- OG -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{ page_title }}" />
+    <meta property="og:description" content="{{ page_desc }}" />
+    <meta property="og:site_name" content="{{ site.title }}" />
+    <meta property="og:url" content="{{ site.url ~ page.url }}" />
+    <!-- TODO: replace with a dedicated 1200x630 OGP image -->
+    <meta property="og:image" content="{{ site.url }}/img/RK_logo.png" />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" />
+    <script src="https://kit.fontawesome.com/41b1f8d62e.js" crossorigin="anonymous" defer></script>
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url('/reset.css') }}" type="text/css" />
+    <link rel="stylesheet" href="{{ url('/style.css') }}" type="text/css" />
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="{{ url('/img/icon-192x192.png') }}" />
+    <link rel="apple-touch-icon" type="image/png" href="{{ url('/img/apple-touch-icon-180x180.png') }}" />
+    <link rel="icon" href="{{ url('/img/rk_favicon.ico') }}" />
+    <!-- Google tag -->
+    <script src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}" defer></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "{{ site.google_analytics }}");
+    </script>
+  </head>
+  <body class="{{ 'is-home' if page.url == '/' else 'is-subpage' }}">
+    {% set logo_tag = "h1" if page.url == "/" else "div" %}
+    <header class="l-header">
+      <div class="l-header__logo">
+        <{{ logo_tag }} class="c-logo">
+          <a href="{{ url('/') }}" class="c-logo__link">
+            <img class="c-logo__img" src="{{ url('/img/rintarokarashima_logo.svg') }}" alt="rintarokarashima" width="200" />
+          </a>
+        </{{ logo_tag }}>
+      </div>
+      <div class="l-header__nav">
+        <nav class="p-global-nav" aria-label="Main">
+          <ul class="p-global-nav__list">
+            {% with prefix = "p-global-nav" %}{% include "partials/nav_items.html" %}{% endwith %}
+          </ul>
+        </nav>
+      </div>
+      <button type="button" class="c-btn-menu js-btn-menu" aria-label="Menu">
+        <span class="c-btn-menu__line"></span>
+      </button>
+    </header>
+
+    {% block body %}{% endblock %}
+
+    <footer class="l-footer">
+      <nav class="l-footer-nav" aria-label="Footer">
+        <ul class="l-footer-nav__list">
+          {% with prefix = "l-footer-nav" %}{% include "partials/nav_items.html" %}{% endwith %}
+        </ul>
+      </nav>
+      <div class="c-copyright">
+        <a href="{{ url('/') }}" class="c-copyright__link">&copy;2024&ndash;{{ year }} Rintaro Karashima All Rights Reserved.</a>
+      </div>
+    </footer>
+
+    <div class="c-page-top js-page-top">
+      <a href="#" class="c-page-top__link" aria-label="Back to top">&#8679;</a>
+    </div>
+    <script src="{{ url('/js/script.js') }}" defer></script>
+  </body>
+</html>
