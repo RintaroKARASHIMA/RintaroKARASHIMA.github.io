@@ -2,8 +2,10 @@
   icon: solid/code
   items:
     - label: Python
-      years: 5
+      years: 7
       note: Pandas, NumPy, SciPy, PyTorch, Matplotlib, statsmodels, NetworkX, MeCab, Flask
+    - label: C#
+      years: 1
     - label: R
       years: 3
       note: Statistical / econometric analysis
@@ -19,7 +21,7 @@
     - label: HTML / CSS
       years: 3
     - label: JavaScript
-      years: 2.5
+      years: 3
       note: Vanilla, Mermaid.js
     - label: SQLite
       years: 2
@@ -41,7 +43,9 @@
     - label: Microsoft Office
       years: 7
       note: Including macros
-    - label: Markdown / LaTeX
+    - label: LaTeX
+      years: 4
+    - label: Markdown
       years: 2
     - label: Adobe Premiere Pro
       years: 2
