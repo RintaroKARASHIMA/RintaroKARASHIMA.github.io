@@ -8,7 +8,7 @@
       <h2 class="p-profile__name">{{ profile.name.en }}</h2>
       <p class="p-profile__name-ja">{{ profile.name.ja }}</p>
       <p class="p-profile__role">
-        {{ profile.role }} at <a href="{{ profile.affiliation.url }}" target="_blank" rel="noopener">{{ profile.affiliation.name }}</a>
+        Working at <a href="{{ profile.affiliation.url }}" target="_blank" rel="noopener">{{ profile.affiliation.name }}</a>
       </p>
       {% with modifier = "light" %}{% include "partials/social_links.html" %}{% endwith %}
       <div class="p-profile__actions">
