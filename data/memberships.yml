@@ -1,10 +1,10 @@
 # Academic affiliations / memberships (Experience page). Leave url empty to show plain text.
 - name: Complexity Science Hub (CSH)
-  role: Profile
+  role: Member
   url: https://csh.ac.at/rintaro-karashima/
   icon: solid/building-columns
 
-- name: Econophysics Colloquium
+- name: Complex Systems Society
   role: Member
-  url:
-  icon: solid/id-card
+  url: https://cssociety.org/
+  icon: solid/diagram-project
