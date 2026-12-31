@@ -1425,6 +1425,26 @@ html.is-menu-open {
   line-height: 1.6;
 }
 
+.p-skills__others {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(0, 29, 66, 0.14);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.p-skills__others-label {
+  display: inline-block;
+  margin-right: 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
 /* Awards / Languages */
 .p-cv-split {
   display: grid;

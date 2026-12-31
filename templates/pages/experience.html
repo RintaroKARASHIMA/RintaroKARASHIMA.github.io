@@ -79,6 +79,7 @@
           </li>
           {% endfor %}
         </ul>
+        {% if group.get("others") %}<p class="p-skills__others"><span class="p-skills__others-label">Also</span>{{ group.others | join(" / ") }}</p>{% endif %}
       </div>
       {% endfor %}
     </div>

@@ -1,19 +1,14 @@
-- name: Coding
+# Per group: 2-3 major skills with years in `items`, everything else listed in one line via `others`.
+- name: Data Analysis / Systems
   icon: solid/code
   items:
     - label: Python
       years: 7
       note: Pandas, NumPy, SciPy, PyTorch, Matplotlib, statsmodels, NetworkX, MeCab, Flask
-    - label: C#
-      years: 1
-    - label: R
-      years: 3
-      note: Statistical / econometric analysis
-    - label: Stata
+    - label: C++
       years: 2
-    - label: MATLAB / Fortran / C++
-      years: 1
-      note: Simulation and memory-efficient parallel numerical computation
+      note: Memory-efficient parallel numerical computation
+  others: [R, Stata, MATLAB, Fortran]
 
 - name: Web / Database
   icon: solid/globe
@@ -22,20 +17,18 @@
       years: 3
     - label: JavaScript
       years: 3
-      note: Vanilla, Mermaid.js
-    - label: SQLite
-      years: 2
+  others: [SQLite, Mermaid.js]
 
-- name: Server / Systems
+- name: Server / Applications
   icon: solid/server
   items:
-    - label: Linux / Unix
-      years: 2.5
     - label: Google Apps Script
       years: 3
-      note: Workflow automation
-    - label: Visual Basic
+    - label: Linux / Unix
+      years: 2.5
+    - label: C#
       years: 1
+  others: [Visual Basic]
 
 - name: Documents & Media
   icon: solid/file-lines
@@ -45,7 +38,4 @@
       note: Including macros
     - label: LaTeX
       years: 4
-    - label: Markdown
-      years: 2
-    - label: Adobe Premiere Pro
-      years: 2
+  others: [Markdown, Adobe Premiere Pro]
