@@ -22,9 +22,9 @@
       years: 3
     - label: JavaScript
       years: 3
-  others: [TypeScript, Next.js, SQLite, Mermaid.js]
+  others: [TypeScript, Next.js, Mermaid.js]
 
-- name: Server / Cloud
+- name: Backend / Cloud
   icon: solid/server
   items:
     - label: Google Apps Script
@@ -33,4 +33,4 @@
       years: 2.5
     - label: C#
       years: 1
-  others: [AWS, Visual Basic]
+  others: [PostgreSQL, SQLite, "AWS (EC2, Fargate, Bedrock)", Visual Basic]
