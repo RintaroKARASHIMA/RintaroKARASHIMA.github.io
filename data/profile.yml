@@ -24,17 +24,17 @@ links:
     url: https://www.instagram.com/rintarokarashima/
     display: instagram.com/rintarokarashima
 
-bio_heading: Cool Head, but Warm Heart
+bio_heading: Cool Heads but Warm Hearts
 bio: >-
   Rintaro Karashima is a Data Scientist at <b>Hutzper Inc.</b>, a Japanese AI startup,
-  where he works on operational improvement and decision support for manufacturing sites —
+  where he works on operational improvement and decision support for manufacturing sites,
   spanning data analysis, mathematical optimization, and building systems around machine learning models.<br />
   He owns each project end to end, from client hearings and proposals to implementation,
   always asking whether a solution truly fits the client's problem and whether the people on site will accept and sustain it.
   He quickly picks up domain knowledge across industries such as pharmaceuticals and infrastructure,
   and designs implementations that respect tacit knowledge and real-world constraints.<br />
-  He values problem framing over any particular technique — structuring the question, separating what can be controlled
-  from what cannot, and building on prior work. This habit was formed through his research on technological complexity
+  He values problem framing over any particular technique. He structures the question, separates what can be controlled
+  from what cannot, and builds on prior work. This habit was formed through his research on technological complexity
   with patent data and network science at
   <b><a class="p-message__link" href="https://prodigium.jp/personal/">Inoue Lab.</a></b>, University of Hyogo (M.S., 2026),
   where he presented at nine conferences in Japan and abroad.
@@ -53,7 +53,7 @@ interests:
     title: COMPLEX NETWORKS
     title_ja: 複雑ネットワーク
     text: >-
-      Applying network science to understand the structure and dynamics of complex systems — from technological
+      Applying network science to understand the structure and dynamics of complex systems, from technological
       innovation ecosystems to corporate collaboration graphs. My research explores how connectivity patterns drive
       robustness, efficiency, and the emergence of macro-level behavior from micro-level interactions.
   - icon: solid/magnifying-glass-chart
@@ -62,11 +62,11 @@ interests:
     text: >-
       Mining large-scale patent databases to reveal the architecture of technological knowledge. By mapping citation
       networks and classification structures, I investigate how innovation complexity shapes competitive landscapes and
-      drives industrial evolution — with a focus on quantifying technological diversity and specialization.
+      drives industrial evolution, with a focus on quantifying technological diversity and specialization.
   - icon: solid/microchip
     title: COMPUTER SCIENCE
     title_ja: コンピュータサイエンス
     text: >-
-      A broad passion for computational thinking — from algorithm design and data structures to parallel and
+      A broad passion for computational thinking, from algorithm design and data structures to parallel and
       memory-efficient numerical computation. I am committed to translating mathematical rigor into practical,
       scalable implementations that can handle large-scale data and simulations.

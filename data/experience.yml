@@ -18,8 +18,8 @@
   start: 2025-01-01
   end:
   bullets:
-    - Research project digitizing Japanese patent bibliographic records from the Meiji to Showa eras (1885–1954) to build and analyze a database.
-    - As the team's only engineer among five members from three labs, handle all data processing — analyzing missing-value patterns in dates and company names, unifying schemas that differ by era — and report to the whole team.
+    - Research project digitizing Japanese patent bibliographic records from the Meiji to Showa eras (1885 to 1954) to build and analyze a database.
+    - As the team's only engineer among five members from three labs, handle all data processing, including analyzing missing-value patterns in dates and company names and unifying schemas that differ by era, and report to the whole team.
 
 - role: Data Scientist (Internship)
   org: D.A.Consortium Inc.
