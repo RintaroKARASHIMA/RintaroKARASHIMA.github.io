@@ -19,10 +19,6 @@ links:
     icon: brands/github
     url: https://github.com/RintaroKARASHIMA
     display: github.com/RintaroKARASHIMA
-  - label: CSH Profile
-    icon: solid/building-columns
-    url: https://csh.ac.at/rintaro-karashima/
-    display: csh.ac.at/rintaro-karashima
   - label: Instagram
     icon: brands/instagram
     url: https://www.instagram.com/rintarokarashima/
@@ -45,8 +41,8 @@ interest_tags:
   - Complex Networks
   - Patent Data Analysis
   - Economic Complexity
-  - Machine Learning
-  - LLMs
+  - Network Science
+  - Parallel Computing
 
 # Cards in the "Research Interests" section
 interests:
@@ -68,6 +64,6 @@ interests:
     title: COMPUTER SCIENCE
     title_ja: コンピュータサイエンス
     text: >-
-      A broad passion for computational thinking — from algorithm design and data structures to machine learning and
-      large language models. I am committed to translating mathematical rigor into practical, scalable solutions, and
-      always tuned in to the latest advances in AI to stay at the forefront of technological innovation.
+      A broad passion for computational thinking — from algorithm design and data structures to parallel and
+      memory-efficient numerical computation. I am committed to translating mathematical rigor into practical,
+      scalable implementations that can handle large-scale data and simulations.

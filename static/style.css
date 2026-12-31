@@ -1436,6 +1436,8 @@ html.is-menu-open {
   .p-cv-split { grid-template-columns: 1fr; gap: 48px; }
 }
 
+.p-cv-split__block + .p-cv-split__block { margin-top: 48px; }
+
 .p-awards,
 .p-langs { list-style: none; }
 

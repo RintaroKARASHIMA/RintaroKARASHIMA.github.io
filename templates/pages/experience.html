@@ -86,7 +86,7 @@
 </section>
 {% endif %}
 
-{% if awards or languages %}
+{% if awards or memberships or languages %}
 <section class="l-section l-section--tight l-section--gray" id="awards">
   <div class="l-inner p-cv-split">
     {% if awards %}
@@ -105,8 +105,26 @@
       </ul>
     </div>
     {% endif %}
+    {% if memberships or languages %}
+    <div class="p-cv-split__col">
+    {% if memberships %}
+    <div class="p-cv-split__block" id="memberships">
+      <h2 class="c-heading-secondary js-fade-up">{{ icon("solid/building-columns") }} Memberships<span>所属学会</span></h2>
+      <ul class="p-awards">
+        {% for m in memberships %}
+        <li class="p-awards__item js-fade-up">
+          {{ icon(m.get('icon') or 'solid/id-card', 'p-awards__icon') }}
+          <div>
+            <p class="p-awards__title">{% if m.get("url") %}<a href="{{ m.url }}" target="_blank" rel="noopener">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</p>
+            {% if m.get("role") %}<p class="p-awards__meta">{{ m.role }}</p>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
     {% if languages %}
-    <div class="p-cv-split__col" id="languages">
+    <div class="p-cv-split__block" id="languages">
       <h2 class="c-heading-secondary js-fade-up">{{ icon("solid/language") }} Languages<span>言語</span></h2>
       <ul class="p-langs">
         {% for l in languages %}
@@ -119,6 +137,8 @@
         </li>
         {% endfor %}
       </ul>
+    </div>
+    {% endif %}
     </div>
     {% endif %}
   </div>
