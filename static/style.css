@@ -831,13 +831,8 @@ html.is-menu-open {
   gap: 28px;
 }
 
+/* Tablet and mobile: one card per row */
 @media screen and (max-width: 960px) {
-  .c-card-wrapper--col3 {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media screen and (max-width: 600px) {
   .c-card-wrapper--col3 {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -1687,13 +1682,6 @@ html.is-menu-open {
 /* ============================================================
    Responsive: tablet & wide screens
    ============================================================ */
-
-/* Tablet: 3 interest cards in 2 columns -> last card spans the full row */
-@media screen and (min-width: 601px) and (max-width: 960px) {
-  .c-card-wrapper--col3 > .c-card:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-}
 
 /* Tablet: tighter global nav so it fits beside the logo */
 @media screen and (min-width: 769px) and (max-width: 1024px) {
