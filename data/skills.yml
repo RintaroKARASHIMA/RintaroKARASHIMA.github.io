@@ -1,25 +1,30 @@
 # Per group: 2-3 major skills with years in `items`, everything else listed in one line via `others`.
-- name: Data Analysis / Systems
-  icon: solid/code
+- name: Data Analysis
+  icon: solid/magnifying-glass-chart
   items:
     - label: Python
       years: 7
       note: Pandas, NumPy, SciPy, PyTorch, Matplotlib, statsmodels, NetworkX, MeCab, Flask
+  others: [R, Stata, MATLAB, LaTeX]
+
+- name: Parallel Computing
+  icon: solid/microchip
+  items:
     - label: C++
       years: 2
       note: Memory-efficient parallel numerical computation
-  others: [R, Stata, MATLAB, Fortran]
+  others: [Fortran]
 
-- name: Web / Database
+- name: Web
   icon: solid/globe
   items:
     - label: HTML / CSS
       years: 3
     - label: JavaScript
       years: 3
-  others: [SQLite, Mermaid.js]
+  others: [TypeScript, Next.js, SQLite, Mermaid.js]
 
-- name: Server / Applications
+- name: Server / Cloud
   icon: solid/server
   items:
     - label: Google Apps Script
@@ -28,14 +33,4 @@
       years: 2.5
     - label: C#
       years: 1
-  others: [Visual Basic]
-
-- name: Documents & Media
-  icon: solid/file-lines
-  items:
-    - label: Microsoft Office
-      years: 7
-      note: Including macros
-    - label: LaTeX
-      years: 4
-  others: [Markdown, Adobe Premiere Pro]
+  others: [AWS, Visual Basic]
