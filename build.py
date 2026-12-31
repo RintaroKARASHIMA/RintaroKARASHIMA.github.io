@@ -35,6 +35,8 @@ SITE = {
     "url": "https://rintarokarashima.github.io",
     "lang": "ja",
     "google_analytics": "G-DBHFT68FTQ",
+    # Footer copyright end year. The build year is used once it is later than this.
+    "copyright_until": 2027,
 }
 
 # url: the page's path on the site; template: file under templates/pages/
@@ -198,7 +200,7 @@ def build() -> None:
             link_types=LINK_TYPES,
             show_summary=False,
             url=functools.partial(relative_url, page_url=page["url"]),
-            year=dt.date.today().year,
+            year=max(dt.date.today().year, SITE["copyright_until"]),
             **context,
         )
         dest = OUT_DIR / page["url"].strip("/") / "index.html"
