@@ -26,15 +26,18 @@ links:
 
 bio_heading: Cool Head, but Warm Heart
 bio: >-
-  Rintaro Karashima is a Data Scientist at <b>Hutzper Inc.</b>, a Japanese AI startup.<br />
-  He completed his master's degree in 2026 at the
-  <b>Graduate School of Information Science, University of Hyogo</b>,
-  as a member of <b><a class="p-message__link" href="https://prodigium.jp/personal/">Inoue Lab.</a></b>
-  under the supervision of Professor Hiroyasu Inoue.<br />
-  His research focused on quantifying and analyzing the complexity of corporation-technology networks,
-  utilizing patent data, mathematical modeling, and network science to understand how innovation structures shape industrial evolution.<br />
-  He earned his undergraduate degree in Social Information Science from the University of Hyogo in 2024,
-  where he engaged in large-scale data analysis and marketing problem-solving using machine learning and statistical analysis.
+  Rintaro Karashima is a Data Scientist at <b>Hutzper Inc.</b>, a Japanese AI startup,
+  where he works on operational improvement and decision support for manufacturing sites —
+  spanning data analysis, mathematical optimization, and building systems around machine learning models.<br />
+  He owns each project end to end, from client hearings and proposals to implementation,
+  always asking whether a solution truly fits the client's problem and whether the people on site will accept and sustain it.
+  He quickly picks up domain knowledge across industries such as pharmaceuticals and infrastructure,
+  and designs implementations that respect tacit knowledge and real-world constraints.<br />
+  He values problem framing over any particular technique — structuring the question, separating what can be controlled
+  from what cannot, and building on prior work. This habit was formed through his research on technological complexity
+  with patent data and network science at
+  <b><a class="p-message__link" href="https://prodigium.jp/personal/">Inoue Lab.</a></b>, University of Hyogo (M.S., 2026),
+  where he presented at nine conferences in Japan and abroad.
 
 # Short tags shown in the Hero
 interest_tags:
