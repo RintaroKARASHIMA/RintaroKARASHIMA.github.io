@@ -1731,10 +1731,10 @@ html.is-menu-open {
   }
 }
 
-/* Experience: skills in four columns, keep long bullet lines readable */
-@media screen and (min-width: 1280px) {
+/* Experience: skills in three columns, keep long bullet lines readable */
+@media screen and (min-width: 961px) {
   .p-skills {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 

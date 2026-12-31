@@ -1,19 +1,14 @@
 # Per group: 2-3 major skills with years in `items`, everything else listed in one line via `others`.
-- name: Data Analysis
+- name: Data Analysis / Computing
   icon: solid/magnifying-glass-chart
   items:
     - label: Python
       years: 7
-      note: Pandas, NumPy, SciPy, PyTorch, Matplotlib, statsmodels, NetworkX, MeCab, Flask
-  others: [R, Stata, MATLAB, LaTeX]
-
-- name: Parallel Computing
-  icon: solid/microchip
-  items:
+      note: Pandas, Polars, NumPy, SciPy, PyTorch, Matplotlib, statsmodels, NetworkX, MeCab, Flask
     - label: C++
       years: 2
       note: Memory-efficient parallel numerical computation
-  others: [Fortran]
+  others: [R, Stata, MATLAB, Fortran, LaTeX]
 
 - name: Web
   icon: solid/globe
