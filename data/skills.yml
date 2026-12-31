@@ -33,4 +33,4 @@
       years: 2.5
     - label: C#
       years: 1
-  others: [PostgreSQL, SQLite, "AWS (EC2, Fargate, Bedrock)", Visual Basic]
+  others: [PostgreSQL, SQLite, "AWS (EC2, Fargate, Bedrock, Cognito, etc.)", Visual Basic]
